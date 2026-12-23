@@ -1,24 +1,14 @@
-// Both halves' overlays include this file (ZMK reads one overlay a build and
-// tries corne.overlay before corne_left.overlay, so the left half's port
-// needs an overlay of its own): the least zmk-vfx-lantern needs, and the split's
-// nodes, as its README writes them. positions is a stand-in, the left half's chain in key order:
-// a real Corne's chain starts with six LEDs under no key, which you map to
-// the nearest key, and the right half's keys are its own positions.
-
-&led_strip {
-    chain-length = <21>;
-};
+// Both halves' overlays include this file: the lantern,keys node and the
+// split's behavior nodes, as zmk-vfx-lantern's README writes them. The LEDs are
+// each half's own, because key positions count across the whole split: each
+// half's overlay adds its strip's chain-length and its positions. There is no
+// corne.overlay: ZMK reads one overlay a build and tries corne.overlay before
+// corne_left.overlay, so it would serve both halves.
 
 / {
     lantern_keys: lantern_keys {
         compatible = "lantern,keys";
         strip = <&led_strip>;
-        positions = <
-             0  1  2  3  4  5
-            12 13 14 15 16 17
-            24 25 26 27 28 29
-                     36 37 38
-        >;
     };
 
     behaviors {

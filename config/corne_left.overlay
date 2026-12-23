@@ -1,10 +1,26 @@
-// The left half, the split central: the host's port. The nice!nano's
-// devicetree has no CDC ACM port, so this adds one under the board's USB
-// device controller (a board that has one, such as the XIAO BLE, needs
-// nothing here).
+// The left half, the split central: its LEDs and the host's port.
 
 #include "corne.dtsi"
 
+// The left half's keys, one LED under each, in key order: a stand-in for a
+// measurement. A real Corne has up to 27 LEDs a half, and its chain starts
+// with six under no key, which you map to the nearest key.
+&led_strip {
+    chain-length = <21>;
+};
+
+&lantern_keys {
+    positions = <
+         0  1  2  3  4  5
+        12 13 14 15 16 17
+        24 25 26 27 28 29
+                 36 37 38
+    >;
+};
+
+// The nice!nano's devicetree has no CDC ACM port, so this adds one under the
+// board's USB device controller (a board that has one, such as the XIAO BLE,
+// needs no such node).
 &zephyr_udc0 {
     cdc_acm_uart: cdc_acm_uart {
         compatible = "zephyr,cdc-acm-uart";
