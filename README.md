@@ -13,7 +13,10 @@ firmware (the LED positions are a stand-in).
 - [config/west.yml](config/west.yml): ZMK at `main`, the modules pinned by
   commit.
 - [config/corne.dtsi](config/corne.dtsi), included by both halves' overlays:
-  the strip, the key under each LED, and the split's behavior nodes.
+  the `lantern,keys` node on the strip and the split's behavior nodes.
+- [config/corne_left.overlay](config/corne_left.overlay),
+  [config/corne_right.overlay](config/corne_right.overlay): each half's LED
+  count and the key under each LED, which differ between the halves.
 - [config/corne_left.overlay](config/corne_left.overlay),
   [config/corne_left.conf](config/corne_left.conf): the central half's CDC ACM
   port, which the nice!nano's devicetree lacks, the battery fetching, and

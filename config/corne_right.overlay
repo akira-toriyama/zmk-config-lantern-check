@@ -1,3 +1,18 @@
-// The right half, a split peripheral.
+// The right half, a split peripheral: its LEDs.
 
 #include "corne.dtsi"
+
+// The right half's keys, one LED under each, in key order: a stand-in, as the
+// left half's (config/corne_left.overlay says what a real Corne has).
+&led_strip {
+    chain-length = <21>;
+};
+
+&lantern_keys {
+    positions = <
+         6  7  8  9 10 11
+        18 19 20 21 22 23
+        30 31 32 33 34 35
+        39 40 41
+    >;
+};
