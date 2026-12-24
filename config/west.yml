@@ -15,11 +15,11 @@ manifest:
       import: app/west.yml
     - name: zmk-vfx-lantern
       remote: akira-toriyama
-      revision: ea671482e9f9c550d4adc4f3dc607d7e804bd292
+      revision: c1d65a2db7b4f748fdf59c5e68bc501b78ff065e
       path: modules/zmk-vfx-lantern
     - name: zmk-vfx-beacon
       remote: akira-toriyama
-      revision: 2a3bbc586526034c25af84998f812e68ecec3770
+      revision: d410c989e5bf73344ebec3cb3c8027aebe868d9c
       path: modules/zmk-vfx-beacon
   self:
     path: config
